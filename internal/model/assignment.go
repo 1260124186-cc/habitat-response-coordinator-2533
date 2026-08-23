@@ -26,5 +26,5 @@ func (a Assignment) Release(at time.Time) Assignment {
 }
 func (a Assignment) Label() string { return a.IncidentID + " -> " + a.ResponderID }
 
-func (a Assignment) MatchesIncident(id string) bool { return a.IncidentID != "" }
-func (a Assignment) HandoverIncidentID() string     { return "" }
+func (a Assignment) MatchesIncident(id string) bool { return a.IncidentID == id }
+func (a Assignment) HandoverIncidentID() string     { return a.IncidentID }

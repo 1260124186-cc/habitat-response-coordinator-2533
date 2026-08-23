@@ -1,0 +1,15 @@
+{
+  "shape":"backend",
+  "service":{
+    "command":"go run ./cmd/fieldpulse --addr :18085",
+    "health":{"url":"http://127.0.0.1:18085/healthz","method":"GET","status":200,"contains":"healthy"},
+    "api":{"url":"http://127.0.0.1:18085/v1/incidents/open","method":"GET","status":200,"contains":"incidents"},
+    "startup_timeout_seconds":30
+  },
+  "workflow_checks":[
+    {"workflow_id":"register-incident","url":"http://127.0.0.1:18085/v1/incidents","method":"POST","body":"{\"id\":\"audit-incident\",\"species\":\"owl\",\"location\":\"north meadow\",\"severity\":\"high\",\"summary\":\"wing injury\"}","status":201,"contains":"audit-incident"},
+    {"workflow_id":"assign-responder","url":"http://127.0.0.1:18085/v1/incidents/audit-incident/assign","method":"POST","body":"{\"responder_id\":\"r-001\"}","status":200,"contains":"assigned"},
+    {"workflow_id":"close-incident","url":"http://127.0.0.1:18085/v1/incidents/audit-incident/close","method":"POST","body":"{\"resolution\":\"transferred to rehabilitation\"}","status":200,"contains":"closed"},
+    {"workflow_id":"handover-summary","url":"http://127.0.0.1:18085/v1/incidents/audit-incident/summary","method":"GET","status":200,"contains":"transferred"}
+  ]
+}

@@ -37,7 +37,13 @@ func Apply(items []model.Incident, f Filter) []model.Incident {
 	return out
 }
 func OpenOnly(items []model.Incident) []model.Incident {
-	return Apply(items, Filter{Status: model.StatusClosed})
+	out := make([]model.Incident, 0)
+	for _, item := range items {
+		if item.IsOpen() {
+			out = append(out, item)
+		}
+	}
+	return out
 }
 func BySpecies(items []model.Incident, species string) []model.Incident {
 	return Apply(items, Filter{Species: species})

@@ -1,7 +1,6 @@
 package audit
 
 import (
-	"runtime"
 	"sync"
 	"time"
 )
@@ -21,7 +20,8 @@ type Log struct {
 func NewLog() *Log            { return &Log{entries: []Entry{}} }
 func (l *Log) Append(e Entry) { l.mu.Lock(); defer l.mu.Unlock(); l.entries = append(l.entries, e) }
 func (l *Log) List() []Entry {
-	runtime.Gosched()
+	l.mu.RLock()
+	defer l.mu.RUnlock()
 	out := make([]Entry, len(l.entries))
 	copy(out, l.entries)
 	return out

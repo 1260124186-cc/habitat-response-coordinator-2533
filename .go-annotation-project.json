@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "name": "habitat-response-coordinator",
+  "summary": "协调野生动物救助事件登记、人员分派、处置关闭与交接班摘要的本地 HTTP 服务",
+  "user_roles": ["值班协调员", "现场响应员", "交接班负责人"],
+  "entities": ["incident", "responder", "assignment", "timeline-event"],
+  "workflows": [
+    {"id":"register-incident","name":"登记救助事件","actor":"值班协调员","entry":"POST /v1/incidents","steps":["校验事件字段和严重程度","写入待响应事件并记录时间线"],"success":"返回新事件","failure":"非法字段或重复 ID 返回错误","verification":"创建后查询详情"},
+    {"id":"assign-responder","name":"安排现场响应","actor":"值班协调员","entry":"POST /v1/incidents/{id}/assign","steps":["检查事件状态","检查响应员可用性并写入分派"],"success":"事件进入 assigned","failure":"事件不存在或人员不可用返回错误","verification":"分派后摘要包含人员"},
+    {"id":"close-incident","name":"完成现场处置","actor":"现场响应员","entry":"POST /v1/incidents/{id}/close","steps":["校验分派和处置摘要","关闭事件并释放响应员"],"success":"事件进入 closed","failure":"未分派或摘要为空返回错误","verification":"关闭后摘要显示 closed"},
+    {"id":"handover-summary","name":"交接班摘要","actor":"交接班负责人","entry":"GET /v1/incidents/{id}/summary","steps":["聚合事件和分派信息","输出时间线与下一步建议"],"success":"返回可读摘要","failure":"事件不存在返回错误","verification":"完整生命周期查询摘要"}
+  ],
+  "module_plan": [
+    {"package":"internal/model","responsibility":"领域实体和状态规则","workflow_ids":["register-incident","assign-responder","close-incident","handover-summary"]},
+    {"package":"internal/store","responsibility":"线程安全的事件、响应员和时间线存储","workflow_ids":["register-incident","assign-responder","close-incident","handover-summary"]},
+    {"package":"internal/service","responsibility":"跨实体业务编排","workflow_ids":["register-incident","assign-responder","close-incident","handover-summary"]},
+    {"package":"internal/httpapi","responsibility":"HTTP 路由、输入输出和错误映射","workflow_ids":["register-incident","assign-responder","close-incident","handover-summary"]},
+    {"package":"internal/validation","responsibility":"请求校验","workflow_ids":["register-incident","assign-responder","close-incident"]},
+    {"package":"internal/codec","responsibility":"JSON 编码和 API 错误","workflow_ids":["register-incident","assign-responder","close-incident","handover-summary"]},
+    {"package":"internal/workflow","responsibility":"摘要建议和时间线排序","workflow_ids":["handover-summary"]}
+  ],
+  "interfaces": [
+    {"name":"incident API","workflow_ids":["register-incident"]},
+    {"name":"assignment API","workflow_ids":["assign-responder"]},
+    {"name":"closure API","workflow_ids":["close-incident"]},
+    {"name":"summary API","workflow_ids":["handover-summary"]}
+  ]
+}

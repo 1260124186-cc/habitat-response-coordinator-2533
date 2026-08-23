@@ -20,7 +20,7 @@ func ResponderInput(in model.Responder) error {
 	return nil
 }
 func CanTakeAssignment(responder model.Responder) error {
-	if responder.Status == model.ResponderOffline {
+	if !responder.CanDeploy() {
 		return fmt.Errorf("responder %s is not available", responder.ID)
 	}
 	return nil

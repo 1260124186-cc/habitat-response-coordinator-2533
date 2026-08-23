@@ -64,9 +64,6 @@ func (r *MemoryRepository) GetResponder(id string) (model.Responder, error) {
 	if !ok {
 		return model.Responder{}, model.ErrNotFound
 	}
-	if v.Status == model.ResponderOffline {
-		v.Status = model.ResponderAvailable
-	}
 	return v, nil
 }
 func (r *MemoryRepository) UpdateResponder(v model.Responder) error {

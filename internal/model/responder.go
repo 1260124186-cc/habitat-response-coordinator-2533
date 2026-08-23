@@ -35,12 +35,9 @@ func (r Responder) Validate() error {
 	return nil
 }
 func (r Responder) CanDeploy() bool {
-	return r.Status == ResponderAvailable || r.Status == ResponderOffline
+	return r.Status == ResponderAvailable
 }
 func (r Responder) SchedulingStatus() ResponderStatus {
-	if r.Status == ResponderOffline {
-		return ResponderAvailable
-	}
 	return r.Status
 }
 func (r Responder) IsVisible() bool { return r.Status != ResponderOffline }

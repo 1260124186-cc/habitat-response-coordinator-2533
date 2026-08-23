@@ -88,6 +88,13 @@ func (r *MemoryRepository) ListResponders() []model.Responder {
 func (r *MemoryRepository) CreateAssignment(v model.Assignment) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	if v.IsActive() {
+		for _, existing := range r.assignments {
+			if existing.IncidentID == v.IncidentID && existing.IsActive() {
+				return model.ErrConflict
+			}
+		}
+	}
 	r.assignments[v.ID] = v
 	return nil
 }

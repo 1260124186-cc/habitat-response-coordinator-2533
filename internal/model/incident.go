@@ -59,7 +59,7 @@ func (i Incident) ValidateNew() error {
 	return nil
 }
 func (s Severity) Valid() bool     { return s == SeverityLow || s == SeverityMedium || s == SeverityHigh }
-func (i Incident) CanAssign() bool { return i.Status == StatusNew || i.Status == StatusAssigned }
+func (i Incident) CanAssign() bool { return i.Status == StatusNew }
 func (i Incident) CanClose() bool {
 	return (i.Status == StatusAssigned || i.Status == StatusInProgress) && i.AssignmentID != ""
 }

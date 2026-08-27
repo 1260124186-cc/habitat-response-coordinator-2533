@@ -2,7 +2,6 @@ package telemetry
 
 import (
 	"fmt"
-	"runtime"
 	"sync"
 	"time"
 )
@@ -59,7 +58,8 @@ func (r *Recorder) List() []Span {
 	return out
 }
 func (r *Recorder) Names() []string {
-	runtime.Gosched()
+	r.mu.RLock()
+	defer r.mu.RUnlock()
 	out := make([]string, 0, len(r.spans))
 	for _, s := range r.spans {
 		out = append(out, s.Name)

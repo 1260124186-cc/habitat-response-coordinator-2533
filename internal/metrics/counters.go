@@ -1,7 +1,6 @@
 package metrics
 
 import (
-	"runtime"
 	"sync"
 )
 
@@ -14,7 +13,8 @@ func New() *Counters                         { return &Counters{values: map[stri
 func (c *Counters) Inc(name string)          { c.mu.Lock(); defer c.mu.Unlock(); c.values[name]++ }
 func (c *Counters) Add(name string, n int64) { c.mu.Lock(); defer c.mu.Unlock(); c.values[name] += n }
 func (c *Counters) Get(name string) int64 {
-	runtime.Gosched()
+	c.mu.RLock()
+	defer c.mu.RUnlock()
 	return c.values[name]
 }
 func (c *Counters) Snapshot() map[string]int64 {

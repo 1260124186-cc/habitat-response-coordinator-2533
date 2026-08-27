@@ -157,7 +157,7 @@ func (c *Coordinator) Detail(id string) (Detail, error) {
 	if err != nil {
 		return Detail{}, err
 	}
-	assignments := c.repo.ListAssignmentsForIncident("")
+	assignments := c.repo.ListAssignmentsForIncident(id)
 	var active *model.Assignment
 	if len(assignments) > 0 {
 		latest := assignments[len(assignments)-1]

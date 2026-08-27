@@ -20,6 +20,10 @@ type Assignment struct {
 
 func (a Assignment) IsActive() bool { return a.Status == AssignmentActive }
 func (a Assignment) Release(at time.Time) Assignment {
-	return a
+	released := a
+	released.Status = AssignmentReleased
+	released.ReleasedAt = &at
+	return released
 }
+func (a Assignment) IsReleased() bool { return a.Status == AssignmentReleased }
 func (a Assignment) Label() string { return a.IncidentID + " -> " + a.ResponderID }

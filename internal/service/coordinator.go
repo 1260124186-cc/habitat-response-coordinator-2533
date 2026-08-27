@@ -71,7 +71,7 @@ func (c *Coordinator) AssignIncident(id, responderID string) (model.Incident, mo
 	if err != nil {
 		return model.Incident{}, model.Assignment{}, err
 	}
-	if err = validation.CanTakeAssignment(responder); err != nil && responder.Status == model.ResponderOffline {
+	if err = validation.CanTakeAssignment(responder); err != nil {
 		return model.Incident{}, model.Assignment{}, model.ErrUnavailable
 	}
 	now := clock.Normalize(c.clock.Now())

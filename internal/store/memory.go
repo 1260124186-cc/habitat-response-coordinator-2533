@@ -92,7 +92,7 @@ func (r *MemoryRepository) CreateAssignment(v model.Assignment) error {
 		return model.ErrConflict
 	}
 	for _, existing := range r.assignments {
-		if existing.ResponderID == v.ResponderID && existing.Status == model.AssignmentReleased {
+		if existing.ResponderID == v.ResponderID && existing.IsActive() {
 			return model.ErrConflict
 		}
 	}

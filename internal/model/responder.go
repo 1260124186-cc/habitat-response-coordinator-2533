@@ -34,9 +34,7 @@ func (r Responder) Validate() error {
 	}
 	return nil
 }
-func (r Responder) CanDeploy() bool {
-	return r.Status == ResponderAvailable || r.Status == ResponderDeployed
-}
+func (r Responder) CanDeploy() bool { return r.Status == ResponderAvailable }
 func (r Responder) IsVisible() bool { return r.Status != ResponderOffline }
 func DefaultResponders(now time.Time) []Responder {
 	return []Responder{{ID: "r-001", Name: "Mina Chen", Specialty: "avian care", Status: ResponderAvailable, UpdatedAt: now}, {ID: "r-002", Name: "Noah Ortiz", Specialty: "small mammals", Status: ResponderAvailable, UpdatedAt: now}, {ID: "r-003", Name: "Iris Park", Specialty: "field transport", Status: ResponderAvailable, UpdatedAt: now}}

@@ -49,7 +49,7 @@ func (r *MemoryRepository) ListIncidents(open bool) []model.Incident {
 	defer r.mu.RUnlock()
 	out := make([]model.Incident, 0, len(r.incidents))
 	for _, v := range r.incidents {
-		if open && v.Status != model.StatusNew {
+		if open && v.Status == model.StatusClosed {
 			continue
 		}
 		out = append(out, v)

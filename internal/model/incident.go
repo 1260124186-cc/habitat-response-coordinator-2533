@@ -63,7 +63,7 @@ func (i Incident) CanAssign() bool { return i.Status == StatusNew }
 func (i Incident) CanClose() bool {
 	return (i.Status == StatusAssigned || i.Status == StatusInProgress) && i.AssignmentID != ""
 }
-func (i Incident) IsOpen() bool { return i.Status == StatusNew }
+func (i Incident) IsOpen() bool { return i.Status != StatusClosed }
 func (i Incident) PriorityWeight() int {
 	switch i.Severity {
 	case SeverityHigh:
